@@ -59,11 +59,11 @@ Woxel 是一款浏览器里的三维体素编辑器。一座亭子可以是桌�
 
 在「Woxel 助手 → 本机 MCP」或 [发布页](https://woxel.luke-xu.asia/release/#connect) 点击 **复制给 Agent**，也可以直接复制下方这段话。Agent 客户端需要支持本机 stdio MCP，并和编辑器浏览器运行在同一台电脑上。
 
-> 请把 Woxel 接入我当前使用的 Agent，并在本机完成安装和连接。用 Node.js 22.12 或更高版本。尚未安装 woxel-agent 或版本低于 0.7.0 时，运行「npm install --global https://woxel.luke-xu.asia/downloads/woxel-agent-0.7.0.tgz」。按当前客户端的 MCP 设置加载本机 stdio 服务。已有 woxel 或旧版 moce 条目就原地更新，保留已有的自托管 --origin 参数，首次接入则命名为 woxel。command 使用「node -p process.execPath」得到的绝对路径，args 的第一项是「npm root -g」目录下 woxel-agent/cli.mjs 的绝对路径。工具加载后调用 inspect({ authorize: true }) 打开 Woxel 授权页。若返回 authorizationUrl，请用这台电脑的默认浏览器打开，必要时给我一个可点击的链接。首次连接时，等我登录 Woxel 并确认账号授权。后续用同一个 Agent 连接器时会沿用授权。接通后调用 inspect 验证连接，告诉我场景名和当前选区。等待期间用 inspect 查询状态，避免反复打开授权页。授权请求有效五分钟。请把密码、API Key 和配对凭证留在本机授权流程中。
+> 请把 Woxel 接入我当前使用的 Agent，并在本机完成安装和连接。用 Node.js 22.12 或更高版本。尚未安装 woxel-agent 或版本低于 0.9.0 时，运行「npm install --global https://woxel.luke-xu.asia/downloads/woxel-agent-0.9.0.tgz」。按当前客户端的 MCP 设置加载本机 stdio 服务。已有 woxel 或旧版 moce 条目就原地更新，保留已有的自托管 --origin 参数，首次接入则命名为 woxel。command 使用「node -p process.execPath」得到的绝对路径，args 的第一项是「npm root -g」目录下 woxel-agent/cli.mjs 的绝对路径。工具加载后先调用 inspect 查看当前场景。已有连接就直接使用，未连接时再调用 inspect({ authorize: true }) 打开 Woxel 授权页。若返回 authorizationUrl，请用这台电脑的默认浏览器打开，必要时给我一个可点击的链接。若页面要求首次授权，等我登录 Woxel 并确认。已有授权时直接接通。同一个 Agent 的新会话、切换场景和同一浏览器重新打开编辑器时都会沿用此连接，本机服务需要保持运行。接通后调用 inspect 验证连接，告诉我场景名和当前选区。等待期间用 inspect 查询状态，避免反复打开授权页。授权请求有效五分钟。请把密码、API Key 和配对凭证留在本机授权流程中。
 
-首次连接时，在浏览器中为当前 Woxel 账号确认授权。授权与当前 Woxel 账号和本机 Agent 连接器绑定，持续到主动撤销。打开编辑器后，Agent 可以读取和编辑当前场景、查看渲染结果，并访问当前账号的本机资产库。切换场景会沿用同一连接。刷新页面或重启客户端后，让同一个 Agent 连接器重新打开授权链接即可接通。在「本机 MCP」中可以查看已授权的连接器，或点击 **撤销长期授权**。[打开 Woxel 连接指南](https://woxel.luke-xu.asia/release/#connect)
+首次连接时，在浏览器中为当前 Woxel 账号确认授权。授权与当前 Woxel 账号和本机 Agent 连接器绑定，持续到主动撤销。打开编辑器后，Agent 可以读取和编辑当前场景、查看渲染结果，并访问当前账号的本机资产库。升级到 0.9.0 后，先用已有授权接通一次。切换场景和新开 Agent 会话都会沿用连接。本机服务运行时，用同一浏览器和账号刷新或重新打开编辑器，网页会自动接通。在「本机 MCP」中可以查看已授权的连接器，或点击 **撤销长期授权**。[打开 Woxel 连接指南](https://woxel.luke-xu.asia/release/#connect)
 
-0.6.x 连接器和旧版配对码仍可用于连接当前场景。更新到 0.7.0 后，可以使用跨场景的账号授权。
+0.6.x 连接器和旧版配对码仍可用于连接当前场景。跨场景的账号授权从 0.7.0 起可用，自动重连需要 0.9.0。
 
 ## 反馈
 
