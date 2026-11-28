@@ -23,6 +23,7 @@ Woxel 是一款浏览器里的三维体素编辑器。一座亭子可以是桌�
 ## 在线体验
 
 - **作品展厅**展示云渡驿、亚特兰蒂斯和罗马广场。下方三件独立展品可以拖动旋转和下载。切到「看细节」后可用滚轮缩放。[浏览作品](https://woxel.luke-xu.asia/release/#works)
+- **潮钟港**由本机 Agent 通过 MCP 从空场景搭建。报时塔、十二叶潮轮和朱帆领港船共用 32 种 MARD 色，合计 50,778 个体素。打开三维预览可绕港查看。下载分件模型后，在编辑器选择「导入实体」，就能分别编辑 19 个实体和 6 个装配体，也可以把文件交给支持参考模型的 Woxel 助手。[浏览潮钟港](https://woxel.luke-xu.asia/release/#tideclock-harbor) · [下载可编辑模型](https://woxel.luke-xu.asia/release/art/tideclock-harbor.woxelentity)
 - **庭院工坊**有日式、中式、欧式三套预设。选一句提示词观看逐格搭建，再从 18 个建筑、植栽和庭景模板中替换组件，调整大小和配色，下载自己的 VOX。[搭一座庭院](https://woxel.luke-xu.asia/release/#studio)
 - **三维切片工作台**把一盏花灯拆成三片灯身和一枚 H 型扣。选中扣件可查看对应槽口，还可以查看四步装配和下载试拼图纸。[拆开花灯](https://woxel.luke-xu.asia/release/#assembly-bench)
 
