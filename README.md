@@ -57,11 +57,11 @@ Woxel 是一款浏览器里的三维体素编辑器。一座亭子可以是桌�
 
 ## 把下面这段话发给你的 Agent
 
-在与编辑器浏览器同一台电脑上，任何支持本地 stdio MCP 服务的 Agent 客户端都可以连接。把这一段直接发到平时使用的 Agent 对话里。
+在「Woxel 助手 → 本机 MCP」或 [发布页](https://woxel.luke-xu.asia/release/#connect) 点击 **复制给 Agent**，也可以直接复制下方这段话。Agent 客户端需要支持本机 stdio MCP，并和编辑器浏览器运行在同一台电脑上。
 
-> 请把 Woxel 接入我当前使用的 Agent。用 Node.js 22.12 或更高版本安装本机连接器「npm install --global https://woxel.luke-xu.asia/downloads/woxel-agent-0.5.3.tgz」。若已安装此版本或更高版本，可复用。按当前客户端的 MCP 设置配置本机 stdio 服务。已有 woxel 或旧版 moce 条目就原地更新，首次接入时命名为 woxel。启动命令用「node -p process.execPath」得到的绝对路径，参数用「npm root -g」目录下 woxel-agent/cli.mjs 的绝对路径，保留已有的自托管 --origin 参数。加载此服务的工具并调用 inspect。如果返回配对码，请把码给我，让我在同一台电脑登录 https://woxel.luke-xu.asia/ 并打开目标场景，在「Woxel 助手 → 本机 MCP」中粘贴连接。连好后再次调用 inspect，告诉我场景名和当前选区。
+> 请把 Woxel 接入我当前使用的 Agent，并在本机完成安装和连接。用 Node.js 22.12 或更高版本。尚未安装 woxel-agent 或版本低于 0.6.0 时，运行「npm install --global https://woxel.luke-xu.asia/downloads/woxel-agent-0.6.0.tgz」。按当前客户端的 MCP 设置加载本机 stdio 服务。已有 woxel 或旧版 moce 条目就原地更新，保留已有的自托管 --origin 参数，首次接入则命名为 woxel。command 使用「node -p process.execPath」得到的绝对路径，args 的第一项是「npm root -g」目录下 woxel-agent/cli.mjs 的绝对路径。工具加载后调用 inspect({ authorize: true }) 打开 Woxel 授权页。若返回 authorizationUrl，请用这台电脑的默认浏览器打开，必要时给我一个可点击的链接。等我在 Woxel 登录、选好场景并确认授权，再调用 inspect 验证连接，告诉我场景名和当前选区。等待期间用 inspect 查询状态，避免反复打开授权页。授权请求有效五分钟。请把密码、API Key 和配对凭证留在本机授权流程中。
 
-配对码五分钟有效。连接后保持目标场景标签页打开，就可以在原对话里说「在桥头放一盏石灯笼，给我看看它的侧面」。Agent 可以读取场景、编辑体素、查看渲染结果和整理本机资产库。页面刷新、切换场景或重启连接器后，在目标场景重新配对。[打开编辑器并配对](https://woxel.luke-xu.asia/)
+浏览器打开 Woxel 后，选好目标场景并确认授权。连接后保持已授权的标签页打开，就可以回到原对话继续编辑。Agent 可以读取和编辑该场景、查看渲染结果，并访问当前账号的本机资产库。随时可以在「本机 MCP」中点击 **撤销本机连接**。[打开 Woxel 连接指南](https://woxel.luke-xu.asia/release/#connect)
 
 ## 反馈
 
