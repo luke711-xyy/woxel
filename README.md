@@ -67,9 +67,28 @@ Woxel 是一款浏览器里的三维体素编辑器。一座亭子可以是桌�
 
 Agent 客户端需要支持本机 stdio MCP，与编辑器浏览器运行在同一台电脑上。可以在「Woxel 助手 → 本机 MCP」或发布页点击 **复制给 Agent**，也可以直接复制下面这段话。[发布页连接指令](https://woxel.luke-xu.asia/release/#connect)
 
-> 请把 Woxel 接入我当前使用的 Agent，并在本机完成安装和连接。用 Node.js 22.12 或更高版本。尚未安装 woxel-agent 或版本低于 0.12.0 时，运行「npm install --global https://woxel.luke-xu.asia/downloads/woxel-agent-0.12.0.tgz」。按当前客户端的 MCP 设置加载本机 stdio 服务。已有 woxel 或旧版 moce 条目就原地更新，保留已有的自托管 --origin 参数，首次接入则命名为 woxel。command 使用「node -p process.execPath」得到的绝对路径，args 的第一项是「npm root -g」目录下 woxel-agent/cli.mjs 的绝对路径。工具加载后先调用 inspect 查看当前场景。已有连接就直接使用。若 inspect 返回 relayEnabled: false，请等我在 Woxel 的「本机 MCP」中点「启动中继」。其他未连接的情况再调用 inspect({ authorize: true }) 打开 Woxel 授权页。若返回 authorizationUrl，请用这台电脑的默认浏览器打开，必要时给我一个可点击的链接。若页面要求首次授权，等我登录 Woxel 并确认。已有授权时直接接通。同一个 Agent 的新会话和场景切换会沿用连接。电脑重启后，打开已配置连接器的 Agent 和同一浏览器的 Woxel 编辑器，网页会自动恢复连接。接通后调用 inspect 验证连接，告诉我场景名和当前选区。等待期间用 inspect 查询状态，避免反复打开授权页。授权请求有效五分钟。若我提供 .woxelentity、OBJ、STL、GLB 或 VOX 作为参考，请用 reference 的 load 操作读取我提供的本机绝对路径。OBJ、STL 和 GLB 需传入最长边格数 targetSizeVoxels（1–256），若我尚未指定尺寸请先问我。.woxelentity 和 VOX 沿用原格点。建模时可用 draw 按锚点或坐标添加、切除或改色，用 shell 挖空、scale 缩放、placeAsset 放置资产。paint 也能调整体素形状、安装面和旋转。复杂步骤可用 run 中的 QuickJS woxel 助手，完成后用 read 或 look 核对，look 也支持底视图。请把密码、API Key 和配对凭证留在本机授权流程中。
+> 请把 Woxel 接入我当前的本机 Agent。用 Node.js 22.12 或更新版本，注册 stdio MCP，command 为 npx，args 为 ["--yes","--prefer-offline","https://github.com/luke711-xyy/woxel/releases/download/mcp-v0.12.0/woxel-agent-0.12.0.tgz"]。已有 woxel 或 moce 条目就原地更新，保留 --origin 和其他服务器。首次接入命名为 woxel。找不到 npx 时，请为客户端指定一套能运行的 Node.js 和 npm 路径，Windows 可用 npx.cmd。重新加载 MCP 后调用 inspect({ "authorize": true })。若返回 authorizationUrl，请在同一台电脑的浏览器中打开，必要时把链接发给我。需要登录或授权时等我确认。若返回 relayEnabled: false，请提示我在「Woxel 助手 → 本机 MCP」启动中继。接通后用 inspect 核对场景名和选区。
 
 首次连接时，在浏览器中为当前 Woxel 账号确认授权。授权在主动撤销前一直有效。打开编辑器后，Agent 可以读取和编辑当前场景、查看渲染结果，并访问当前账号的本机资产库。保持已连接的编辑器标签页打开，同一个 Agent 的新会话和场景切换都会沿用连接。用同一浏览器和账号刷新或重新打开编辑器，网页会自动接通。电脑重启后，打开已配置 MCP 的 Agent，等编辑器自动接回。从 0.9.x 或更早的版本升级时，可用已有授权接通一次。在「本机 MCP」可以关闭或启动中继。关闭时停止 Agent 访问场景，保留授权和关闭状态。该页也可以查看已授权的连接器，或点击 **撤销长期授权**。[打开 Woxel 连接指南](https://woxel.luke-xu.asia/release/#connect)
+
+### 手动连接
+
+在运行 Woxel 编辑器的电脑上使用 **Node.js 22.12 或更新版本**。把下面内容合并到 Antigravity 的 `mcp_config.json` 的 `mcpServers` 中，保留其他服务器。已有 `woxel` 或 `moce` 条目时原地更新。其他本机 stdio 客户端可填写同样的启动命令和参数。
+
+```json
+{
+  "mcpServers": {
+    "woxel": {
+      "command": "npx",
+      "args": ["--yes", "--prefer-offline", "https://github.com/luke711-xyy/woxel/releases/download/mcp-v0.12.0/woxel-agent-0.12.0.tgz"]
+    }
+  }
+}
+```
+
+保存并重新加载 MCP，然后对 Agent 说「连接 Woxel」。Agent 可以用 `inspect({"authorize":true})` 直接发起连接。首次连接时在同一台电脑的浏览器登录并确认授权，随后留着编辑器标签页。连接开发站或自托管站点时，在参数末尾追加 `"--origin", "https://你的编辑器域名"`。更新已有配置时保留站点参数。
+
+首次启动需要访问 GitHub Releases 和 npm registry。如果客户端找不到 `npx` 或启动时报 Node 错误，先在终端用 `node --version` 和 `npx --version` 确认可用版本，再让 MCP 进程使用同一套 Node.js 和 npm 目录。更多菜单与重载方法见 [Antigravity MCP 文档](https://antigravity.google/docs/mcp/)。
 
 ## 反馈
 
